@@ -37,23 +37,23 @@ Internet / Tunnel / Reverse Proxy
    Origin App / Private API ──► Database (off public internet)
 ```
 
-### Plants invisible tripwires.
+### Plants invisible tripwires
 
 Serves decoy routes (/.env, /.git/config, /admin/export, /api/v1/internal/audit, /backup.sql, /wp-login.php) and robots.txt disallows that legitimate browsers ignore while scrapers and LLM recon agents eagerly follow them.
 
-### Quarantines & traps bots.
+### Quarantines & traps bots
 
 Persists offending IPs in a SQLite WAL database (shield.db) with busy_timeout, TTL expiry, MAX(expires_at) extension on repeat hits, and automatic pruning of expired entries.
 
-### Auto-isolates bursts.
+### Auto-isolates bursts
 
 Tracks per-IP request counts in fixed time buckets (BURST_WINDOW_SECS). Crossing BURST_LIMIT immediately promotes the caller into quarantine and serves the maze instead of hitting the origin.
 
-### Global kill-switch.
+### Global kill-switch
 
 Exposes constant-time Bearer-authenticated control routes (/_shield/status, /_shield/lockdown, /_shield/unlock) to sever or restore all upstream traffic on demand.
 
-### Origin token guard.
+### Origin token guard
 
 Attaches X-Shield-Token (from ORIGIN_SHARED_SECRET) and X-Shield-Client-IP on forwarded requests, and fails closed with 503 if origin wiring is incomplete.
 
