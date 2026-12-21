@@ -1,0 +1,25 @@
+[package]
+name = "solo-ai-shield"
+version = "1.0.0"
+edition = "2021"
+description = "Active defense and instant breach isolation for solo developers."
+license = "MIT"
+
+[dependencies]
+axum = { version = "0.7", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+subtle = "2.6"
+parking_lot = "0.12"
+dotenvy = "0.15"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
