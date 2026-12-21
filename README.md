@@ -133,9 +133,11 @@ PowerShell
 
 ## Support the project
 
-- If ai_guard saves you from a noisy scrape, a runaway bill, or an incident drill, star the repository so other solo developers can discover it. 
+- If ai_guard saves you from a noisy scrape, a runaway bill, or an incident drill, star the repository so other solo developers can discover it please.
 
-Found a sharper decoy pattern, header edge case, or SQLite concurrency nuance? Open an issue or pull request.
+Found a sharper decoy pattern, header edge case, or SQLite concurrency nuance?
+
+- Open an issue or pull request.
 
 ## License
 
